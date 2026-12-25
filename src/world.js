@@ -84,8 +84,8 @@ const SL = 3200,
 const STAGES = MONDE
   ? [
       {
-        name: 'French Riviera',
-        sub: 'The Estérel coast road',
+        name: tr('French Riviera'),
+        sub: tr('The Estérel coast road'),
         k: 0.004,
         el: 44,
         az: -38,
@@ -96,8 +96,8 @@ const STAGES = MONDE
         dens: 0.8,
       },
       {
-        name: 'Normandy',
-        sub: 'The cliffs of Étretat',
+        name: tr('Normandy'),
+        sub: tr('The cliffs of Étretat'),
         k: 0.004,
         el: 30,
         az: 62,
@@ -108,8 +108,8 @@ const STAGES = MONDE
         dens: 0.9,
       },
       {
-        name: 'The Alps',
-        sub: 'Chamonix, at the foot of Mont Blanc',
+        name: tr('The Alps'),
+        sub: tr('Chamonix, at the foot of Mont Blanc'),
         k: 0.004,
         el: 38,
         az: 118,
@@ -121,7 +121,7 @@ const STAGES = MONDE
       },
       {
         name: 'Canada',
-        sub: 'Bow Lake, in the Rockies',
+        sub: tr('Bow Lake, in the Rockies'),
         k: 0.004,
         el: 21,
         az: 108,
@@ -134,8 +134,8 @@ const STAGES = MONDE
     ]
   : [
       {
-        name: 'The Calanques',
-        sub: 'Full sun on the sea',
+        name: tr('The Calanques'),
+        sub: tr('Full sun on the sea'),
         k: 0.0042,
         el: 46,
         az: -34,
@@ -146,8 +146,8 @@ const STAGES = MONDE
         dens: 0.8,
       },
       {
-        name: 'Lavender Plateau',
-        sub: 'The wind is rising',
+        name: tr('Lavender Plateau'),
+        sub: tr('The wind is rising'),
         k: 0.0046,
         el: 17,
         az: -40,
@@ -158,8 +158,8 @@ const STAGES = MONDE
         dens: 1,
       },
       {
-        name: 'Russet Forest',
-        sub: 'Bends under the trees',
+        name: tr('Russet Forest'),
+        sub: tr('Bends under the trees'),
         k: 0.006,
         el: 24,
         az: 32,
@@ -170,8 +170,8 @@ const STAGES = MONDE
         dens: 1,
       },
       {
-        name: 'Snow Pass',
-        sub: 'A narrow road between the peaks',
+        name: tr('Snow Pass'),
+        sub: tr('A narrow road between the peaks'),
         k: 0.0072,
         el: 9,
         az: -30,
@@ -183,7 +183,7 @@ const STAGES = MONDE
       },
       {
         name: 'Port-Lumière',
-        sub: 'Last stretch before the quay',
+        sub: tr('Last stretch before the quay'),
         k: 0.0054,
         el: -9,
         az: 30,

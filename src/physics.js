@@ -1,9 +1,9 @@
 // ---------- Physics: road frame (s: forward, x: right), yaw psi positive to the right ----------
 // Difficulty: grip, barrier strength, police, seconds earned
 const DIFF = {
-  facile: { n: 'Easy', mu: 1.1, bar: 1.6, pol: 1, t: 1.3 },
+  facile: { n: tr('Easy'), mu: 1.1, bar: 1.6, pol: 1, t: 1.3 },
   normal: { n: 'Normal', mu: 1, bar: 1, pol: 3, t: 1 },
-  difficile: { n: 'Hard', mu: 0.96, bar: 0.85, pol: 3, t: 0.85 },
+  difficile: { n: tr('Hard'), mu: 0.96, bar: 0.85, pol: 3, t: 0.85 },
 };
 let diff = 'normal';
 const GRV = 9.81,
@@ -417,7 +417,7 @@ function abimer(o, P, n, dv, autre) {
     if (dv > 3) eclats(P, n, dv, lin(TEINTES[teinte[auto_]][1]));
     envol(o, dv, Math.sign(lr) || 1);
     if (dv > 9) ralenti(dv, P);
-    if (autre?.pol && dv > 2) alerte(1, 'You hit the police');
+    if (autre?.pol && dv > 2) alerte(1, tr('You hit the police'));
   } else {
     const q = min(0.5, dv * 0.028);
     o.dm ??= [0, 0, 0, 0];
@@ -741,9 +741,9 @@ const Pol = {
           Snd.shutter();
           G.pv++;
           G.score = max(0, G.score - 1000);
-          say('Flashed at ' + Math.round(kmh) + ' km/h', 'Limit ' + r.l + ', the police are after you');
+          say(tr('Flashed at ') + Math.round(kmh) + ' km/h', tr('Limit ') + r.l + tr(', the police are after you'));
           Pol.demarre(r);
-        } else pop('Camera respected', 1500);
+        } else pop(tr('Camera respected'), 1500);
       } else if (d <= -40) r.vu = 1;
     }
     const ch = cars_.filter((c) => c.pol && c.mode == 'c');
@@ -751,7 +751,7 @@ const Pol = {
       Pol.t += dt;
       if ((Pol.t > 24 && Pol.niv < 2) || (Pol.t > 55 && Pol.niv < 3)) {
         Pol.niv++;
-        say('Police backup', 'Level ' + Pol.niv);
+        say(tr('Police backup'), tr('Level ') + Pol.niv);
       }
       const vifs = ch.length,
         dm = min(1e4, ...ch.map((c) => abs(c.s - G.s)));
@@ -766,13 +766,13 @@ const Pol = {
         const s = G.s + max(420, G.v * 9);
         if (!RADARS.some((r) => abs(r.s - s) < 120) && s < TOTAL - 300) {
           for (const x of [1.4, 6.1]) if (lib(s, x, null, 9)) Pol.nouvelle(s, x, 'bar', 1.35);
-          say('Roadblock', 'Pass on the left or brake');
+          say(tr('Roadblock'), tr('Pass on the left or brake'));
         }
       }
       Pol.loin = dm > 230 ? Pol.loin + dt : max(0, Pol.loin - dt * 2);
       if (Pol.loin > 7) {
         Pol.finir();
-        pop('Police lost', 5000);
+        pop(tr('Police lost'), 5000);
       }
       const pres = cars_.some((c) => c.pol && hypot(c.s - G.s, c.x - G.x) < 13);
       Pol.arr = abs(G.v) < 2.5 && pres ? Pol.arr + dt : max(0, Pol.arr - dt);
@@ -781,7 +781,7 @@ const Pol = {
         G.arrets++;
         G.score = max(0, G.score - 5000);
         if (chrono) G.time = max(1, G.time - 12);
-        say('Pulled over', chrono ? 'Fine and 12 seconds lost' : '5,000 point fine');
+        say(tr('Pulled over'), chrono ? tr('Fine and 12 seconds lost') : tr('5,000 point fine'));
         G.imm = 6;
       }
     }
@@ -807,7 +807,7 @@ function alerte(n, t) {
   if (mode != 'jeu' || G.imm > 0) return;
   if (!Pol.niv) {
     Object.assign(Pol, { niv: 1, t: 0, loin: 0, arr: 0, nx: 2, bar: 16 });
-    say(t, 'They are after you');
+    say(t, tr('They are after you'));
   } else if (Pol.t > 4) Pol.niv = min(3, Pol.niv + n);
   for (const c of cars_) if (c.pol && c.mode == 'park') Object.assign(c, { mode: 'c', gy: 1, age: 0 });
 }

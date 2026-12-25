@@ -138,7 +138,7 @@ function sortir(q, vn, P) {
     Ral.cam = [G.s + L, q * 7.2, 1.9];
     document.body.classList.add('ral');
   }
-  say('Off the road!', '');
+  say(tr('Off the road!'), '');
 }
 function choqueHors(n, dv, sol) {
   // n: push received, in the road frame [s,x]
@@ -216,7 +216,7 @@ function horsPas(dt) {
         });
       Snd.hit(0.8);
       shake = 1;
-      say('In the water!', '');
+      say(tr('In the water!'), '');
     }
     H.eau += dt;
     const f = Math.exp(-2.4 * dt);
@@ -362,7 +362,10 @@ function depanner() {
   flash = 0.35;
   if (mode == 'jeu') {
     if (chrono) G.time = max(1, G.time - 8);
-    say(cassee ? 'Car repaired' : 'Back on the road', chrono ? '8 seconds lost' : 'The tow truck pulled you back up');
+    say(
+      cassee ? tr('Car repaired') : tr('Back on the road'),
+      chrono ? tr('8 seconds lost') : tr('The tow truck pulled you back up'),
+    );
   }
 }
 // Camera: first planted at the roadside, then it follows the fall

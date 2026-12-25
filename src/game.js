@@ -152,7 +152,7 @@ const full = () => {
 };
 function music() {
   Snd.init();
-  $('bm').textContent = Snd.toggle() ? 'Music: on' : 'Music: off';
+  $('bm').textContent = Snd.toggle() ? tr('Music: on') : tr('Music: off');
 }
 function show(m) {
   mode = m;
@@ -161,7 +161,7 @@ function show(m) {
 function nextMeteo(k) {
   choix = k || MKEYS[(MKEYS.indexOf(choix) + 1) % MKEYS.length];
   Wx.till = 0;
-  const n = choix == 'auto' ? 'Changing weather' : METEO[choix].n;
+  const n = choix == 'auto' ? tr('Changing weather') : METEO[choix].n;
   document.querySelectorAll('[data-m0]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m0 == choix));
   if (mode == 'jeu') {
     $('pop').textContent = n;
@@ -208,7 +208,7 @@ function pop(t, n) {
   e.className = 'on';
 }
 const fmt = (t) => floor(t / 60) + ':' + String(floor(t % 60)).padStart(2, '0') + '.' + floor((t * 10) % 10),
-  num = (n) => Math.round(n).toLocaleString('en-US');
+  num = (n) => Math.round(n).toLocaleString(LANG);
 function end(win) {
   show('fin');
   G.win = win;
@@ -221,19 +221,23 @@ function end(win) {
       localStorage.setItem(MONDE ? 'therun-tour' : 'therun', JSON.stringify(best));
     } catch {}
   }
-  $('ft').textContent = win ? (MONDE ? 'From the sun to the far North' : 'The lighthouse is yours') : 'Time’s up';
+  $('ft').textContent = win
+    ? MONDE
+      ? tr('From the sun to the far North')
+      : tr('The lighthouse is yours')
+    : tr('Time’s up');
   $('fs').textContent = win
-    ? 'You linked all ' + (MONDE ? 'four regions' : 'five stages') + ' in ' + fmt(G.run) + '.'
-    : 'You stopped at “' +
+    ? tr('You linked all ') + (MONDE ? tr('four regions') : tr('five stages')) + tr(' in ') + fmt(G.run) + '.'
+    : tr('You stopped at “') +
       STAGES[G.stage].name +
-      '”, ' +
+      tr('”, ') +
       num(((TOTAL - G.s) / 1000) * 10) / 10 +
-      ' km from the finish.';
+      tr(' km from the finish.');
   $('fp').textContent = num(G.score);
-  $('fr').textContent = rec ? 'New record!' : best.score ? 'Record: ' + num(best.score) : '';
+  $('fr').textContent = rec ? tr('New record!') : best.score ? tr('Record: ') + num(best.score) : '';
   titleRec();
 }
-const titleRec = () => ($('rec').textContent = best.score ? 'Record to beat: ' + num(best.score) : '');
+const titleRec = () => ($('rec').textContent = best.score ? tr('Record to beat: ') + num(best.score) : '');
 function input() {
   let l = 0,
     r = 0,
@@ -331,7 +335,7 @@ function remettre() {
   camX = G.x;
   finRalenti();
   if (chrono && mode == 'jeu') G.time = max(1, G.time - 5);
-  if (mode == 'jeu') pop('Back on the road', 0);
+  if (mode == 'jeu') pop(tr('Back on the road'), 0);
 }
 
 function smoke(n, col, a, sz) {
@@ -394,7 +398,7 @@ function step(dt) {
     const b = Math.ceil(G.cd - 0.6);
     if (a != b && b >= 0) {
       Snd.beep(b ? 69 : 81, b ? 0.15 : 0.5);
-      $('cd').textContent = b || 'Go!';
+      $('cd').textContent = b || tr('Go!');
       $('cd').className = '';
       void $('cd').offsetWidth;
       $('cd').className = 'on';
@@ -471,7 +475,7 @@ function step(dt) {
     G.dsc += dt * G.v * beta * 3;
     G.wind = min(1, G.wind + dt * 0.1);
   } else if (G.dsc) {
-    if (G.dsc > 22 && G.imp != 1) pop('Drift', Math.round(G.dsc) * 20);
+    if (G.dsc > 22 && G.imp != 1) pop(tr('Drift'), Math.round(G.dsc) * 20);
     G.dsc = 0;
   }
   G.roll = damp(G.roll, clamp(G.ay * 0.0052, -0.075, 0.075), 7, dt);
@@ -496,7 +500,7 @@ function step(dt) {
   }
   if (G.hp >= 1 && !G.hs) {
     G.hs = 5.5;
-    if (play) say('Car out of action', 'The tow truck is coming');
+    if (play) say(tr('Car out of action'), tr('The tow truck is coming'));
   }
   if (G.hs > 0) {
     G.hs -= dt;
@@ -509,7 +513,7 @@ function step(dt) {
       camX = x;
       if (play) {
         if (chrono) G.time = max(1, G.time - 10);
-        say('Car repaired', chrono ? '10 seconds lost' : 'Have a good drive');
+        say(tr('Car repaired'), chrono ? tr('10 seconds lost') : tr('Have a good drive'));
       }
     }
   }
@@ -526,7 +530,7 @@ function step(dt) {
         Snd.whoosh();
         G.wind = min(1, G.wind + 0.12);
         pop(
-          (c.dir < 0 ? 'Head-on' : 'Near miss') + (G.combo > 1 ? ' ×' + G.combo : ''),
+          (c.dir < 0 ? tr('Head-on') : tr('Near miss')) + (G.combo > 1 ? ' ×' + G.combo : ''),
           (c.dir < 0 ? 500 : 250) * min(8, G.combo),
         );
       }
@@ -539,7 +543,7 @@ function step(dt) {
   }
   G.wind = min(1, G.wind + dt * 0.008);
   G.bq = play && live && abs(G.v) < 1.2 && !G.hors && !G.hs && !Pol.arr ? (G.bq || 0) + dt : 0;
-  if (G.bq > 5 && G.bq - dt <= 5) say('Stuck?', 'Reverse with ↓ or press T');
+  if (G.bq > 5 && G.bq - dt <= 5) say(tr('Stuck?'), tr('Reverse with ↓ or press T'));
   // stages
   if (play && live) {
     G.run += dt;
@@ -557,7 +561,7 @@ function step(dt) {
         G.stage = k;
         G.time += t;
         Snd.stage(k);
-        say(STAGES[k].name, chrono ? '+' + t + ' seconds' : STAGES[k].sub);
+        say(STAGES[k].name, chrono ? '+' + t + tr(' seconds') : STAGES[k].sub);
       }
     }
     if (chrono) {
@@ -825,14 +829,14 @@ function hud2(k) {
   $('ca').style.transform = 'scaleX(' + (1 - G.hp).toFixed(3) + ')';
   $('cw').classList.toggle('bas', G.hp > 0.6);
   const r = RADARS.find((r) => !r.vu && r.s > G.s && r.s - G.s < 420);
-  $('ra').textContent = r && mode == 'jeu' ? 'Speed camera in ' + Math.round((r.s - G.s) / 10) * 10 + ' m' : '';
+  $('ra').textContent = r && mode == 'jeu' ? tr('Speed camera in ') + Math.round((r.s - G.s) / 10) * 10 + ' m' : '';
   document.body.classList.toggle('pol', Pol.niv > 0);
   $('po').textContent = Pol.niv
     ? Pol.arr > 0.3
-      ? 'Police: they’re stopping you!'
+      ? tr('Police: they’re stopping you!')
       : Pol.loin > 1
-        ? 'Police: you’re losing them'
-        : 'Police on your tail' + (Pol.niv > 1 ? ', level ' + Pol.niv : '')
+        ? tr('Police: you’re losing them')
+        : tr('Police on your tail') + (Pol.niv > 1 ? tr(', level ') + Pol.niv : '')
     : '';
 }
 let hudT = 0;
@@ -846,7 +850,7 @@ function hud(dt) {
   $('sp').textContent = k;
   $('ge').textContent = G.gear;
   $('ti').textContent = chrono ? Math.ceil(G.time) : fmt(G.run);
-  $('tl').textContent = chrono ? 'seconds' : 'free drive';
+  $('tl').textContent = chrono ? tr('seconds') : tr('free drive');
   $('ti').classList.toggle('hot', chrono && G.time < 10 && mode == 'jeu');
   $('sc').textContent = num(G.score);
   $('wi').style.transform = 'scaleX(' + G.wind.toFixed(3) + ')';
@@ -914,7 +918,7 @@ setTimeout(async () => {
     requestAnimationFrame(frame);
   } catch (e) {
     console.error(e);
-    $('load').textContent = 'The game could not start: ' + e.message;
+    $('load').textContent = tr('The game could not start: ') + e.message;
     throw e;
   }
 }, 30);
@@ -970,7 +974,7 @@ function menuAuto() {
       b.className = 'pt';
       b.style.background = c;
       b.title = n;
-      b.setAttribute('aria-label', 'Paint: ' + n);
+      b.setAttribute('aria-label', tr('Paint: ') + n);
       b.setAttribute('aria-pressed', teinte[auto_] == i);
       b.onclick = () => {
         teinte[auto_] = i;
@@ -999,8 +1003,8 @@ menuAuto();
 function menuRoute() {
   $('ro').replaceChildren(
     ...[
-      [1, 'Grand Tour: Riviera, Normandy, Alps, Canada'],
-      [0, 'Original route'],
+      [1, tr('Grand Tour: Riviera, Normandy, Alps, Canada')],
+      [0, tr('Original route')],
     ].map(([v, n]) => {
       const b = document.createElement('button');
       b.textContent = n;
@@ -1011,8 +1015,8 @@ function menuRoute() {
         try {
           localStorage.setItem('therun-route', v ? 'tour' : 'origine');
         } catch {}
-        b.textContent = 'Loading…';
-        setTimeout(() => (b.textContent = 'Reload the page to switch'), 2500);
+        b.textContent = tr('Loading…');
+        setTimeout(() => (b.textContent = tr('Reload the page to switch')), 2500);
         location.reload();
       };
       return b;
@@ -1020,9 +1024,29 @@ function menuRoute() {
   );
 }
 menuRoute();
+$('la').replaceChildren(
+  ...Object.entries(LANGS).map(([k, n]) => {
+    const b = document.createElement('button');
+    b.textContent = n;
+    b.lang = k;
+    b.setAttribute('aria-pressed', k == LANG);
+    b.onclick = () => {
+      if (k == LANG) return;
+      save();
+      try {
+        localStorage.setItem('therun-lang', k);
+      } catch {}
+      b.textContent = '…';
+      setTimeout(() => (b.textContent = n), 2500);
+      location.reload();
+    };
+    return b;
+  }),
+);
 if (!MONDE)
-  $('intro').textContent =
-    'Five stages, one road, the wind at your back. Reach the lighthouse before time runs out, and watch out for speed cameras.';
+  $('intro').textContent = tr(
+    'Five stages, one road, the wind at your back. Reach the lighthouse before time runs out, and watch out for speed cameras.',
+  );
 function menuDiff() {
   $('df').replaceChildren(
     ...Object.keys(DIFF).map((k) => {
@@ -1042,7 +1066,7 @@ menuDiff();
 $('mt').replaceChildren(
   ...MKEYS.map((k) => {
     const b = document.createElement('button');
-    b.textContent = k == 'auto' ? 'Changing' : METEO[k].n;
+    b.textContent = k == 'auto' ? tr('Changing') : METEO[k].n;
     b.dataset.m0 = k;
     b.setAttribute('aria-pressed', k == choix);
     b.onclick = () => nextMeteo(k);

@@ -643,6 +643,25 @@
           display: none;
         }
       }
+      #titre #la {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top));
+        right: max(18px, env(safe-area-inset-right));
+        gap: 8px;
+      }
+      @media (min-width: 900px) {
+        #bas {
+          flex-wrap: nowrap;
+        }
+        #bas .keys {
+          flex-shrink: 0;
+        }
+      }
+      #la button {
+        font-size: 16px;
+        min-height: 44px;
+        padding: 6px 12px 7px;
+      }
     </style>
   </head>
   <body>
@@ -653,7 +672,19 @@
         <div><i id="lb"></i></div>
       </section>
     </div>
+    <script>
+      // The page is large: show the loading text in the right language before the game itself has arrived.
+      {
+        let l;
+        try {
+          l = localStorage.getItem('therun-lang');
+        } catch {}
+        if ((l || navigator.language || '').startsWith('fr'))
+          document.querySelector('#load section').firstChild.data = 'Le vent se lève, préparation des décors…';
+      }
+    </script>
     <section id="titre">
+      <div class="row" id="la" role="group" aria-label="Language"></div>
       <div>
         <h1><span>The</span><span>Run</span></h1>
         <p class="i" id="intro">
@@ -661,7 +692,7 @@
           Watch out for speed cameras.
         </p>
       </div>
-      <div class="row" style="align-items: flex-end; justify-content: space-between; gap: 22px">
+      <div class="row" id="bas" style="align-items: flex-end; justify-content: space-between; gap: 22px">
         <div class="opt">
           <div class="row"><span id="au" class="row"></span><span id="te" class="row"></span></div>
           <p id="ad"></p>

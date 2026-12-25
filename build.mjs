@@ -58,6 +58,7 @@ const src =
   `import * as THREE from 'three';import * as PP from 'postprocessing';import {N8AOPostPass} from 'n8ao';import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {Tree} from './node_modules/@dgreenheck/ez-tree/src/lib/tree.js';import {TreePreset} from './node_modules/@dgreenheck/ez-tree/src/lib/presets/index.js';
 const TX={},TEX=window.__TEX;delete window.__TEX;\n` +
   [
+    'i18n',
     'world',
     'render',
     'scenery',

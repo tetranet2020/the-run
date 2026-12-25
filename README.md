@@ -1,5 +1,7 @@
 # The Run
 
+**English** | [Français](README.fr.md)
+
 An open source 3D driving game in the browser: one road through the French Riviera, Normandy, the Alps and the Canadian Rockies, built on their real relief.
 
 **[▶ Play now in your browser](https://tetranet2020.github.io/the-run/)** (about 14 MB, best on a computer with a keyboard)
@@ -22,6 +24,7 @@ An open source 3D driving game in the browser: one road through the French Rivie
 - **Physics**: tyre grip, load transfer, drifts, damage you can see, slow-motion crashes, and driving off the road.
 - **Traffic and police**: two-way traffic, speed cameras, chases and roadblocks.
 - Planes, comets, and an engine sound and soundtrack synthesised in code.
+- **Two languages**: English and French, chosen on the title screen.
 - Everything ends up in **one HTML file of about 14 MB** that runs offline.
 
 ## Build it yourself

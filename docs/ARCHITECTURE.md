@@ -6,18 +6,19 @@
 
 | Order | File         | Role                                                                  |
 | ----- | ------------ | --------------------------------------------------------------------- |
-| 1     | `world.js`   | Maths, stages, road path, relief of the original route, shape builder |
-| 2     | `render.js`  | Three.js renderer, sky, clouds, shared shader patch, image effects    |
-| 3     | `scenery.js` | Trees, terrain materials, road ribbon, placement                      |
-| 4     | `regions.js` | The four real regions, tunnels, houses, landmarks                     |
-| 5     | `weather.js` | Weather states, rain, snow, particles, lightning                      |
-| 6     | `cars.js`    | The two player cars                                                   |
-| 7     | `people.js`  | Driver, passenger and hair simulation                                 |
-| 8     | `sound.js`   | Engine and music                                                      |
-| 9     | `traffic.js` | Traffic models, planes, comets                                        |
-| 10    | `physics.js` | Car physics, collisions, damage, traffic behaviour, police            |
-| 11    | `offroad.js` | Leaving the road, rolling, slow-motion camera                         |
-| 12    | `game.js`    | Game loop, timer, menus, camera, debug API                            |
+| 1     | `i18n.js`    | Languages, translations and page texts                                |
+| 2     | `world.js`   | Maths, stages, road path, relief of the original route, shape builder |
+| 3     | `render.js`  | Three.js renderer, sky, clouds, shared shader patch, image effects    |
+| 4     | `scenery.js` | Trees, terrain materials, road ribbon, placement                      |
+| 5     | `regions.js` | The four real regions, tunnels, houses, landmarks                     |
+| 6     | `weather.js` | Weather states, rain, snow, particles, lightning                      |
+| 7     | `cars.js`    | The two player cars                                                   |
+| 8     | `people.js`  | Driver, passenger and hair simulation                                 |
+| 9     | `sound.js`   | Engine and music                                                      |
+| 10    | `traffic.js` | Traffic models, planes, comets                                        |
+| 11    | `physics.js` | Car physics, collisions, damage, traffic behaviour, police            |
+| 12    | `offroad.js` | Leaving the road, rolling, slow-motion camera                         |
+| 13    | `game.js`    | Game loop, timer, menus, camera, debug API                            |
 
 `src/index.html` holds the page, the menus and the styles.
 

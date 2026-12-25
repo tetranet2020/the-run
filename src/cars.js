@@ -450,7 +450,7 @@ const vitreH = (t) => {
 const AUTOS = {
   tramontane: {
     n: 'Tramontane',
-    d: 'Rear-wheel-drive open roadster, 280 km/h. Fast, but the tail slides if you push it.',
+    d: tr('Rear-wheel-drive open roadster, 280 km/h. Fast, but the tail slides if you push it.'),
     f: tramontane,
     w: 0,
     vm: 84,
@@ -464,7 +464,7 @@ const AUTOS = {
   },
   embrun: {
     n: 'Embrun',
-    d: 'Four-wheel-drive electric SUV, 200 km/h. Strong off the line, safer in rain and snow.',
+    d: tr('Four-wheel-drive electric SUV, 200 km/h. Strong off the line, safer in rain and snow.'),
     f: embrun,
     w: 1,
     vm: 78,
@@ -478,10 +478,10 @@ const AUTOS = {
   },
 };
 const TEINTES = [
-  ['Amber', '#cf8a10'],
-  ['Lagoon', '#0b7f86'],
-  ['Ivory', '#d9d2bf'],
-  ['Night', '#14263f'],
+  [tr('Amber'), '#cf8a10'],
+  [tr('Lagoon'), '#0b7f86'],
+  [tr('Ivory'), '#d9d2bf'],
+  [tr('Night'), '#14263f'],
   ['Pin', '#1d4a34'],
 ];
 let auto_ = 'tramontane',
@@ -642,7 +642,7 @@ const signTexture = () => {
   c.width = c.height = 2048;
   const x = c.getContext('2d'),
     h = 256;
-  ['START', ...STAGES.slice(1).map((s) => s.name.toUpperCase()), 'FINISH'].forEach((n, k) => {
+  [tr('START'), ...STAGES.slice(1).map((s) => s.name.toUpperCase()), tr('FINISH')].forEach((n, k) => {
     const y = 2048 - (k + 1) * h;
     x.fillStyle = k == NS ? '#b8451f' : '#0c5960';
     x.fillRect(0, y, 2048, h);

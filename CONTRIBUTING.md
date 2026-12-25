@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping to improve The Run.
+Thank you for helping to improve The Run. You can write issues and pull requests in English or in French.
 
 ## Getting started
 
@@ -18,6 +18,8 @@ Open `dist/the-run.html`, change a file in `src/`, build again and reload. `buil
 3. Check that the browser console shows no errors.
 4. Say what you tested, and add a screenshot if the picture changes.
 
+If you add or change a text shown in the game, wrap it in `tr('...')`, add its translation to `src/i18n.js` and run `npm run check:translations`.
+
 Keep one topic per pull request. For a large change, open an issue first.
 
 ## Good places to start
@@ -27,6 +29,7 @@ Keep one topic per pull request. For a large change, open an issue first.
 - Rename French identifiers to English, one file at a time, without changing behaviour.
 - Turn the concatenated source files into real ES modules.
 - Add automated tests, using the debug API in `docs/ARCHITECTURE.md`.
+- Translate the game: add a language to `LANGS` and `TEXTS` in `src/i18n.js`.
 - Add a new region (see `docs/ARCHITECTURE.md`).
 
 ## Assets and data
