@@ -1,0 +1,12 @@
+{"conducteur":{"m":{"gender":1,"age":0.6,"muscle":0.6,"weight":0.46,"height":0.5,"caucasian":0.86,"asian":0.04,"african":0.1,"expr":{"mouth-corner-puller":0.6}},"taille":0.95,"bassin":[-0.33,0.505,0.36],"dos":0.36,"tete":[0.03,0.0,0],
+"piedL":[-0.43,0.40,-0.46],"piedR":[-0.24,0.40,-0.48],"genouL":-0.25,"genouR":0.2,"mainL":[-0.535,0.79,0.045],"mainR":[-0.125,0.79,0.045],"coudeL":[-0.8,-1,0.1],"coudeR":[0.7,-1,0.1],
+"paumeL":[[0.25,0.55,-0.8],[-0.95,0.1,-0.2]],"paumeR":[[-0.25,0.55,-0.8],[0.95,0.1,-0.2]],"plieL":0.95,"plieR":0.95,"pouceL":0,"pouceR":0,
+"proxies":[["proxies/clothes/male_casualsuit06.json","habit"],["proxies/hair/short04.json","cheveux"],["proxies/eyebrows/eyebrow001.json","sourcils"],["eye.json","yeux"]],
+"peau":"young_caucasian_male2","ceinture":[[-0.455,1.02,0.50],[-0.205,0.60,0.30]],"lunettes":"verres",
+"images":[["proxies/clothes/male_casualsuit06.webp","habit.jpg|scale=1024:1024"],["proxies/clothes/male_casualsuit06_normal.webp","habitN.jpg|scale=1024:1024"],["proxies/hair/short04.webp","cheveux.webp|scale=1024:1024"],["proxies/eyebrows/eyebrow001.webp","sourcils.webp|scale=256:-1"],["textures/eye_brown.png","yeux.webp|scale=512:-1"]]},
+"passagere":{"m":{"gender":0,"age":0.56,"muscle":0.5,"weight":0.42,"height":0.5,"caucasian":0.8,"asian":0.12,"african":0.08,"expr":{"mouth-corner-puller":0.7,"eyebrows-left-up":0.25,"eyebrows-right-up":0.25}},"taille":0.97,"bassin":[0.33,0.505,0.37],"dos":0.40,"tete":[0.0,0.22,0.03],
+"piedL":[0.26,0.38,-0.36],"piedR":[0.40,0.38,-0.38],"genouL":0.05,"genouR":0.1,"mainL":[0.27,0.63,0.06],"mainR":[0.66,0.865,0.07],"coudeL":[-0.6,-0.6,0.5],"coudeR":[0.7,-0.8,0.4],
+"paumeL":[[0.25,-0.1,-1],[0,1,0]],"paumeR":[[0.05,-0.05,-1],[0,1,0]],"plieL":0.3,"plieR":0.35,"pouceL":0,"pouceR":0,
+"longs":950,"proxies":[["proxies/clothes/female_casualsuit01.json","habit"],["proxies/eyebrows/eyebrow002.json","sourcils"],["proxies/eyelashes/eyelashes01.json","cils"],["eye.json","yeux"]],
+"peau":"young_caucasian_female","ceinture":[[0.430,0.99,0.50],[0.215,0.60,0.30]],"teint":[200,150,122],
+"images":[["proxies/clothes/female_casualsuit01.webp","habit.jpg|scale=1024:1024"],["proxies/clothes/female_casualsuit01_normal.webp","habitN.jpg|scale=1024:1024"],["proxies/eyebrows/eyebrow002.webp","sourcils.webp|scale=256:-1"],["proxies/eyelashes/eyelashes01.webp","cils.webp|scale=256:-1"],["textures/eye_green.png","yeux.webp|scale=512:-1"]]}}

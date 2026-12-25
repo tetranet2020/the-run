@@ -1,0 +1,28 @@
+{
+  "name": "the-run",
+  "version": "5.0.0",
+  "private": true,
+  "description": "An open source 3D driving game through real landscapes: French Riviera, Normandy, Alps and Canadian Rockies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:readable": "node build.mjs --readable",
+    "build:mac": "tools/mac/build-app.sh",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "esbuild": "^0.25.10",
+    "n8ao": "^1.10.1",
+    "postprocessing": "^6.37.8",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

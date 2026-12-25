@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Run</title>
+    <meta
+      name="description"
+      content="The Run is an open source 3D driving game: the French Riviera, Normandy, the Alps and the Canadian Rockies, with their real relief."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --p: #f3efe4;
+        --t: #0f7f86;
+        --o: #ff5a3c;
+        --i: #0c2a33;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #0b3d4a;
+        color: var(--p);
+        font:
+          500 17px/1.45 'Avenir Next',
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      #c {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      h1,
+      h2,
+      .n,
+      button {
+        font-family: 'Avenir Next Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        line-height: 0.9;
+      }
+      section,
+      #hud,
+      #load {
+        position: fixed;
+        inset: 0;
+        display: none;
+      }
+      body[data-m='titre'] #titre,
+      body[data-m='pause'] #pause,
+      body[data-m='fin'] #fin {
+        display: flex;
+      }
+      body[data-m='jeu'] #hud,
+      body[data-m='pause'] #hud {
+        display: block;
+      }
+      body:not([data-m]) #load {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+      }
+      #titre {
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(18px, 4vw, 52px);
+        background: linear-gradient(100deg, #062a35c9 0, #062a3580 34%, #062a3500 62%);
+      }
+      h1 {
+        font-size: clamp(68px, 14.5vw, 210px);
+        letter-spacing: -0.035em;
+        line-height: 0.9;
+        text-shadow: 0 6px 40px #04202a80;
+      }
+      h1 span {
+        display: block;
+      }
+      #titre p {
+        max-width: 32em;
+        margin-top: 22px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      button {
+        font-size: 22px;
+        min-height: 50px;
+        padding: 10px 22px 11px;
+        border: 0;
+        border-radius: 4px;
+        background: #0c2a33cc;
+        color: var(--p);
+        cursor: pointer;
+        transform: skewX(-8deg);
+      }
+      button:hover {
+        background: #14424f;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--p);
+        outline-offset: 3px;
+      }
+      button.go {
+        background: var(--o);
+        color: #1d0a05;
+        font-size: 34px;
+        padding: 14px 38px 16px;
+      }
+      button.go:hover {
+        background: #ff7458;
+      }
+      button[aria-pressed='true'] {
+        background: var(--p);
+        color: var(--i);
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 4px 16px;
+        font-size: 15px;
+        width: max-content;
+        max-width: 100%;
+      }
+      .keys b {
+        font-weight: 700;
+      }
+      #pause,
+      #fin {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 20px;
+        padding: clamp(20px, 7vw, 110px);
+        background: #062a35b8;
+      }
+      h2 {
+        font-size: clamp(48px, 9vw, 120px);
+        letter-spacing: -0.025em;
+      }
+      #fp {
+        font-size: clamp(56px, 9vw, 110px);
+        color: #ffd9a0;
+      }
+      #hud {
+        pointer-events: none;
+        text-shadow: 0 2px 14px #03181f99;
+      }
+      #hud > div {
+        position: absolute;
+      }
+      .tm {
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      }
+      #ti {
+        font-size: clamp(58px, 8vw, 96px);
+        font-variant-numeric: tabular-nums;
+      }
+      #ti.hot {
+        color: #ff7a5e;
+      }
+      .sc {
+        top: 22px;
+        left: 26px;
+      }
+      .sc .n {
+        font-size: 40px;
+      }
+      .et {
+        top: 22px;
+        right: 26px;
+        text-align: right;
+      }
+      .et .n {
+        font-size: 28px;
+      }
+      .bar {
+        width: min(190px, 28vw);
+        height: 5px;
+        background: #ffffff40;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .bar i,
+      #w i {
+        display: block;
+        height: 100%;
+        background: var(--p);
+        transform-origin: 0 0;
+        transform: scaleX(0);
+      }
+      .sp {
+        right: 30px;
+        bottom: 22px;
+        text-align: right;
+      }
+      #sp {
+        font-size: clamp(76px, 10vw, 128px);
+        font-variant-numeric: tabular-nums;
+      }
+      .wd {
+        left: 28px;
+        bottom: 30px;
+        width: min(300px, 38vw);
+      }
+      #w {
+        height: 16px;
+        background: #ffffff38;
+        transform: skewX(-20deg);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      #w i {
+        background: #5fe3e0;
+      }
+      #w.full i {
+        background: #ffd27a;
+      }
+      #w.slip {
+        outline: 2px solid #5fe3e0;
+        outline-offset: 3px;
+      }
+      #msg,
+      #pop,
+      #cd {
+        left: 0;
+        right: 0;
+        text-align: center;
+        opacity: 0;
+      }
+      #msg {
+        top: 24%;
+      }
+      #msg b {
+        display: block;
+        font:
+          italic 900 clamp(44px, 8vw, 104px)/0.95 'Avenir Next Condensed',
+          'Arial Narrow',
+          Arial,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      #msg span {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      #pop {
+        bottom: 27%;
+        font:
+          italic 800 28px 'Avenir Next Condensed',
+          'Arial Narrow',
+          Arial,
+          sans-serif;
+        color: #ffe2ad;
+      }
+      #cd {
+        top: 30%;
+        font-size: clamp(90px, 17vw, 210px);
+      }
+      #msg.on {
+        animation: m 2.4s both;
+      }
+      #pop.on {
+        animation: p 1.1s both;
+      }
+      #cd.on {
+        animation: p 0.95s both;
+      }
+      @keyframes m {
+        0% {
+          opacity: 0;
+          transform: translateX(60px);
+        }
+        12%,
+        80% {
+          opacity: 1;
+          transform: none;
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-60px);
+        }
+      }
+      @keyframes p {
+        0% {
+          opacity: 0;
+          transform: scale(1.35);
+        }
+        18%,
+        65% {
+          opacity: 1;
+          transform: none;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .tc {
+        display: none;
+      }
+      .touch .tc {
+        display: block;
+        pointer-events: auto;
+      }
+      .tc button {
+        width: 76px;
+        height: 76px;
+        padding: 0;
+        background: #0c2a3388;
+        transform: none;
+        border-radius: 50%;
+        font-size: 19px;
+        font-style: normal;
+        touch-action: none;
+      }
+      .tl {
+        left: 14px;
+        bottom: 88px;
+      }
+      .tr {
+        right: 14px;
+        bottom: 150px;
+        text-align: right;
+      }
+      #hud #pz {
+        display: none;
+      }
+      .touch #hud #pz {
+        display: block;
+        position: absolute;
+        pointer-events: auto;
+        top: 92px;
+        right: 18px;
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .touch .keys {
+        display: none;
+      }
+      @media (max-width: 640px) {
+        .sc .n {
+          font-size: 27px;
+        }
+        .et .n {
+          font-size: 19px;
+          max-width: 32vw;
+        }
+        .keys {
+          font-size: 14px;
+        }
+        .sc,
+        .et {
+          top: 14px;
+        }
+        .sc {
+          left: 14px;
+        }
+        .et {
+          right: 14px;
+        }
+      }
+      @media (max-height: 620px) {
+        h1 {
+          font-size: min(14vw, 24vh);
+        }
+        #titre p {
+          margin-top: 10px;
+        }
+        .keys {
+          font-size: 13px;
+          gap: 0 14px;
+        }
+        button.go {
+          font-size: 26px;
+          padding: 9px 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #msg.on,
+        #pop.on,
+        #cd.on {
+          animation-timing-function: step-end;
+        }
+      }
+      .pt {
+        width: 44px;
+        min-height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        transform: none;
+        border: 3px solid #ffffff40;
+      }
+      .pt[aria-pressed='true'] {
+        border-color: var(--p);
+      }
+      #mt button,
+      #au button {
+        font-size: 19px;
+        min-height: 44px;
+        padding: 7px 15px 8px;
+      }
+      #titre .opt {
+        display: grid;
+        gap: 10px;
+        max-width: 640px;
+      }
+      #titre .opt p {
+        margin: 0;
+        font-size: 15px;
+        min-height: 1.5em;
+      }
+      #load div {
+        width: min(320px, 70vw);
+        height: 5px;
+        background: #ffffff30;
+        margin: 18px auto 0;
+        overflow: hidden;
+      }
+      #lb {
+        display: block;
+        height: 100%;
+        background: var(--p);
+        transform-origin: 0 0;
+        transform: scaleX(0);
+      }
+      #me {
+        margin-top: 8px;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(54px, 9.4vw, 140px) !important;
+      }
+      #titre p.i {
+        margin-top: 14px;
+      }
+      @media (max-width: 640px) {
+        #titre {
+          overflow-y: auto;
+        }
+        #mt button,
+        #au button {
+          font-size: 16px;
+          padding: 6px 10px;
+        }
+        button.go {
+          font-size: 27px;
+        }
+      }
+      @media (max-height: 760px) {
+        h1 {
+          font-size: min(9.4vw, 15vh) !important;
+        }
+        #titre .opt {
+          gap: 7px;
+        }
+        #titre p.i {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        #ti {
+          font-size: 36px !important;
+        }
+      }
+      #li {
+        display: inline-grid;
+        place-items: center;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: #f4f3ee;
+        color: #17191c;
+        border: 7px solid #b5201c;
+        font:
+          900 25px 'Avenir Next Condensed',
+          'Arial Narrow',
+          Arial,
+          sans-serif;
+        text-shadow: none;
+        margin-bottom: 6px;
+      }
+      #li.ex {
+        animation: cl 0.5s steps(2) infinite;
+      }
+      @keyframes cl {
+        50% {
+          background: #ffb8a8;
+        }
+      }
+      #cw {
+        margin-bottom: 12px;
+      }
+      .bj {
+        height: 8px;
+        background: #ffffff38;
+        transform: skewX(-20deg);
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .bj i {
+        display: block;
+        height: 100%;
+        background: var(--p);
+        transform-origin: 0 0;
+      }
+      #cw.bas .bj i {
+        background: #ff7a5e;
+      }
+      #hud > #po {
+        top: 134px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: 800;
+        font-size: 20px;
+        white-space: nowrap;
+        padding: 5px 16px;
+        border-radius: 4px;
+        display: none;
+      }
+      .pol #po {
+        display: block !important;
+        animation: gy 0.7s steps(1) infinite;
+      }
+      @keyframes gy {
+        0% {
+          background: #1746c8;
+        }
+        50% {
+          background: #b3201b;
+        }
+      }
+      #hud > #ra {
+        right: 26px;
+        top: 118px;
+        font-weight: 800;
+        color: #ffe2ad;
+      }
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 0;
+        background: #000;
+        z-index: 3;
+        transition: height 0.25s;
+      }
+      body::before {
+        top: 0;
+      }
+      body::after {
+        bottom: 0;
+      }
+      .ral::before,
+      .ral::after {
+        height: 9vh;
+      }
+      .ral #hud {
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #li.ex,
+        .pol #po {
+          animation: none;
+        }
+        .pol #po {
+          background: #1746c8;
+        }
+      }
+      @media (max-width: 640px) {
+        #hud > #po {
+          top: 104px;
+          font-size: 16px;
+        }
+        #hud > #ra {
+          top: 78px;
+          right: 14px;
+        }
+        #li {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+          border-width: 6px;
+        }
+      }
+      #df button,
+      #ro button {
+        font-size: 19px;
+        min-height: 44px;
+        padding: 7px 15px 8px;
+      }
+      @media (max-height: 520px) {
+        #titre h1 {
+          font-size: 44px !important;
+        }
+        #titre h1 span {
+          display: inline-block;
+          margin-right: 0.22em;
+        }
+        #titre .opt {
+          gap: 6px;
+          max-width: none;
+        }
+        #titre .opt .row {
+          gap: 8px;
+        }
+        #mt button,
+        #au button,
+        #df button,
+        #m0,
+        #m1 {
+          font-size: 15px;
+          min-height: 36px;
+          padding: 4px 11px 5px;
+        }
+        .pt {
+          width: 34px !important;
+          min-height: 34px !important;
+        }
+        #titre .opt p {
+          display: none;
+        }
+        #titre .keys {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" aria-label="The Run, driving game"></canvas>
+    <div id="load">
+      <section style="display: block; position: static">
+        The wind is rising, building the scenery…
+        <div><i id="lb"></i></div>
+      </section>
+    </div>
+    <section id="titre">
+      <div>
+        <h1><span>The</span><span>Run</span></h1>
+        <p class="i" id="intro">
+          Four real regions, one single road: the French Riviera, Normandy, the Alps and Canada, with their real relief.
+          Watch out for speed cameras.
+        </p>
+      </div>
+      <div class="row" style="align-items: flex-end; justify-content: space-between; gap: 22px">
+        <div class="opt">
+          <div class="row"><span id="au" class="row"></span><span id="te" class="row"></span></div>
+          <p id="ad"></p>
+          <div class="row" id="ro" role="group" aria-label="Route"></div>
+          <div class="row" id="mt"></div>
+          <div class="row">
+            <button data-c="1" id="m1" aria-pressed="true">Against the clock</button
+            ><button data-c="0" id="m0" aria-pressed="false">Free drive, no timer</button>
+          </div>
+          <div class="row" id="df" role="group" aria-label="Difficulty"></div>
+          <div class="row"><button class="go" id="go">Hit the road</button><span id="rec"></span></div>
+        </div>
+        <div class="keys">
+          <b>↑ ↓ ← →</b><span>Drive (↓: brake, then reverse)</span><b>Shift</b><span>Handbrake, drift</span><b>Space</b
+          ><span>Boost</span><b>C</b><span>Change view</span><b>V</b><span>Change weather</span><b>T</b
+          ><span>Back on the road</span><b>P, M, F</b><span>Pause, music, full screen</span>
+        </div>
+      </div>
+    </section>
+    <div id="hud">
+      <div class="sc">
+        <div class="n" id="sc">0</div>
+        <div>points</div>
+      </div>
+      <div class="tm">
+        <div class="n" id="ti">0</div>
+        <div id="tl">seconds</div>
+      </div>
+      <div class="et">
+        <div class="n" id="st"></div>
+        <div class="bar" style="margin-left: auto"><i id="pr"></i></div>
+        <div id="me"></div>
+      </div>
+      <div id="po"></div>
+      <div id="ra"></div>
+      <div class="wd">
+        <div id="cw">
+          Bodywork
+          <div class="bj"><i id="ca"></i></div>
+        </div>
+        Boost
+        <div id="w"><i id="wi"></i></div>
+      </div>
+      <div class="sp">
+        <div id="li" aria-label="Speed limit">90</div>
+        <div class="n" id="sp">0</div>
+        <div>km/h, gear <span id="ge">1</span></div>
+      </div>
+      <div id="msg"></div>
+      <div id="pop"></div>
+      <div id="cd" class="n"></div>
+      <div class="tc tl">
+        <button data-t="l" aria-label="Left">◀</button> <button data-t="r" aria-label="Right">▶</button>
+      </div>
+      <div class="tc tr">
+        <button data-t="d">Brake</button> <button data-t="h">Handbrake</button> <button data-t="b">Boost</button>
+      </div>
+      <button id="pz">Pause</button>
+    </div>
+    <section id="pause">
+      <h2>Pause</h2>
+      <div class="row">
+        <button class="go" id="res">Resume</button><button id="bm">Music: on</button><button id="bf">Full screen</button
+        ><button id="menu">Back to title</button>
+      </div>
+      <p style="font-size: 13px; opacity: 0.75; max-width: 60em">
+        Relief, aerial photos and buildings of France: © IGN (LiDAR HD, RGE ALTI, BD ORTHO, BD TOPO), Licence Ouverte
+        2.0. Canada: Terrain Tiles (Mapzen, AWS), contains information licensed under the Open Government Licence –
+        Canada; Sentinel-2 cloudless 2016 by EOX IT Services GmbH, CC BY 4.0, contains modified Copernicus Sentinel data
+        2016 &amp; 2017.
+      </p>
+    </section>
+    <section id="fin">
+      <h2 id="ft"></h2>
+      <p id="fs"></p>
+      <div>
+        <div class="n" id="fp"></div>
+        <div id="fr"></div>
+      </div>
+      <div class="row"><button class="go" id="again">Drive again</button><button id="menu2">Back to title</button></div>
+    </section>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>
